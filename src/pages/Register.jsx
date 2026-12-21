@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../lib/auth';
 
-const groups = ['Science', 'Humanities', 'Business Studies', 'Other / Not Specified'];
+const groups = ['Science', 'Humanities', 'Business Studies', 'Vocational / Technical (ভোকেশনাল)', 'Other / Not Specified'];
 const bloodGroups = ['A+','A-','B+','B-','O+','O-','AB+','AB-','Prefer not to say'];
 
 export default function Register() {

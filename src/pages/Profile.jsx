@@ -90,7 +90,7 @@ export default function Profile() {
             <input value={form.full_name || ''} onChange={e=>setForm({...form, full_name: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2" placeholder="Full Name" />
             <input value={form.ssc_batch || ''} onChange={e=>setForm({...form, ssc_batch: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2" placeholder="Batch Year" />
             <select value={form.educational_group || ''} onChange={e=>setForm({...form, educational_group: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2">
-              {['Science','Humanities','Business Studies','Other / Not Specified'].map(g=><option key={g} value={g}>{g}</option>)}
+              {['Science','Humanities','Business Studies','Vocational / Technical (ভোকেশনাল)','Other / Not Specified'].map(g=><option key={g} value={g}>{g}</option>)}
             </select>
             <input value={form.blood_group || ''} onChange={e=>setForm({...form, blood_group: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2" placeholder="Blood Group" />
             <input value={form.mobile_number || ''} onChange={e=>setForm({...form, mobile_number: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2" placeholder="Mobile Number" />

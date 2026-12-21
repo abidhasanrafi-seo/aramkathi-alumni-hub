@@ -47,7 +47,7 @@ export default function Directory() {
         </select>
         <select value={group} onChange={e=>{setGroup(e.target.value);setPage(1);}} className="border border-slate-300 rounded-md px-3 py-2">
           <option value="">All Groups</option>
-          {['Science','Humanities','Business Studies','Other / Not Specified'].map(g=><option key={g} value={g}>{g}</option>)}
+          {['Science','Humanities','Business Studies','Vocational / Technical (ভোকেশনাল)','Other / Not Specified'].map(g=><option key={g} value={g}>{g}</option>)}
         </select>
         <select value={blood} onChange={e=>{setBlood(e.target.value);setPage(1);}} className="border border-slate-300 rounded-md px-3 py-2">
           <option value="">All Blood Groups</option>
