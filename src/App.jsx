@@ -13,6 +13,8 @@ import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import Profile from './pages/Profile';
 import Admin from './pages/Admin';
+import Login from './pages/Login';
+import Signup from './pages/Signup';
 import Creator from './pages/Creator';
 
 export default function App() {
@@ -33,6 +35,8 @@ export default function App() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/alumni/:slug" element={<Profile />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
           <Route path="/this-site-made-by" element={<Creator />} />
         </Route>
       </Routes>

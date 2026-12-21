@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { useAuth } from '../lib/auth';
 
 export default function Profile() {
   const { slug } = useParams();
-  const id = slug; // we use id directly
+  const id = slug;
+  const { user } = useAuth();
   const [p, setP] = useState(null);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
@@ -20,6 +22,8 @@ export default function Profile() {
     setLoading(false);
   };
 
+  const isOwner = user && p && p.account_owner_id === user.id;
+
   const save = async () => {
     const { error } = await supabase.from('alumni_profiles').update({
       full_name: form.full_name,
@@ -27,11 +31,17 @@ export default function Profile() {
       educational_group: form.educational_group,
       blood_group: form.blood_group || null,
       mobile_number: form.mobile_number || null,
+      email: form.email || null,
+      profession: form.profession || null,
+      current_address: form.current_address || null,
+      permanent_address: form.permanent_address || null,
       show_blood_group: form.show_blood_group,
       show_mobile_number: form.show_mobile_number,
+      show_profile_photo: form.show_profile_photo,
       willing_to_donate_blood: form.willing_to_donate_blood,
     }).eq('id', id);
     if (!error) { setEditing(false); load(); }
+    else alert(error.message);
   };
 
   const requestDelete = async () => {
@@ -42,6 +52,9 @@ export default function Profile() {
 
   if (loading) return <div className="max-w-3xl mx-auto px-4 py-16">Loading...</div>;
   if (!p) return <div className="max-w-3xl mx-auto px-4 py-16">Profile not found.</div>;
+
+  const phone = p.mobile_number;
+  const wa = phone ? `https://wa.me/${phone.replace(/[^0-9]/g, '')}` : null;
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-16">
@@ -55,13 +68,22 @@ export default function Profile() {
         </div>
         {!editing ? (
           <div className="space-y-3 text-slate-700">
+            {p.profession && <div><strong>Profession:</strong> {p.profession}</div>}
+            {p.email && <div><strong>Email:</strong> <a href={`mailto:${p.email}`} className="text-blue-700 hover:underline">{p.email}</a></div>}
             {p.show_blood_group && p.blood_group && <div><strong>Blood Group:</strong> {p.blood_group}</div>}
             {p.willing_to_donate_blood && <div><strong>Blood Donor:</strong> Willing</div>}
-            {p.show_mobile_number && p.mobile_number && <div><strong>Contact:</strong> {p.mobile_number}</div>}
+            {p.show_mobile_number && phone && (
+              <div><strong>Contact:</strong> <a href={`tel:${phone}`} className="text-blue-700 hover:underline">{phone}</a>
+                {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="ml-3 text-green-600 hover:underline">WhatsApp</a>}
+              </div>
+            )}
+            {p.current_address && <div><strong>Current Address:</strong> {p.current_address}</div>}
+            {p.permanent_address && <div><strong>Permanent Address:</strong> {p.permanent_address}</div>}
             <div className="flex gap-3 mt-6">
-              <button onClick={() => setEditing(true)} className="px-4 py-2 bg-blue-900 text-white rounded-md">Edit Profile</button>
+              {isOwner && <button onClick={() => setEditing(true)} className="px-4 py-2 bg-blue-900 text-white rounded-md">Edit Profile</button>}
               <button onClick={requestDelete} className="px-4 py-2 border border-red-300 text-red-600 rounded-md">Request Deletion</button>
             </div>
+            {!isOwner && user && <p className="text-xs text-slate-400 mt-2">You can only edit your own profile.</p>}
           </div>
         ) : (
           <div className="space-y-4">
@@ -72,8 +94,13 @@ export default function Profile() {
             </select>
             <input value={form.blood_group || ''} onChange={e=>setForm({...form, blood_group: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2" placeholder="Blood Group" />
             <input value={form.mobile_number || ''} onChange={e=>setForm({...form, mobile_number: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2" placeholder="Mobile Number" />
+            <input value={form.email || ''} onChange={e=>setForm({...form, email: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2" placeholder="Email" />
+            <input value={form.profession || ''} onChange={e=>setForm({...form, profession: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2" placeholder="Profession" />
+            <input value={form.current_address || ''} onChange={e=>setForm({...form, current_address: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2" placeholder="Current Address" />
+            <input value={form.permanent_address || ''} onChange={e=>setForm({...form, permanent_address: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2" placeholder="Permanent Address" />
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!form.show_blood_group} onChange={e=>setForm({...form, show_blood_group: e.target.checked})} /> Show blood group</label>
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!form.show_mobile_number} onChange={e=>setForm({...form, show_mobile_number: e.target.checked})} /> Show mobile</label>
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!form.show_profile_photo} onChange={e=>setForm({...form, show_profile_photo: e.target.checked})} /> Show photo</label>
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!form.willing_to_donate_blood} onChange={e=>setForm({...form, willing_to_donate_blood: e.target.checked})} /> Willing to donate blood</label>
             <div className="flex gap-3">
               <button onClick={save} className="px-4 py-2 bg-blue-900 text-white rounded-md">Save</button>
