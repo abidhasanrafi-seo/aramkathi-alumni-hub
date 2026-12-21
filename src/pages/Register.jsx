@@ -7,7 +7,7 @@ const groups = ['Science', 'Humanities', 'Business Studies', 'Other / Not Specif
 const bloodGroups = ['A+','A-','B+','B-','O+','O-','AB+','AB-','Prefer not to say'];
 
 export default function Register() {
-  const { user } = useAuth();
+  const { user, signInAnon } = useAuth();
   const navigate = useNavigate();
   const years = [];
   const current = new Date().getFullYear();
@@ -69,17 +69,23 @@ export default function Register() {
   const onSubmit = async (e) => {
     e.preventDefault();
     setError(''); setSuccess('');
-    if (!user) { setError('You must be logged in to register.'); return; }
     if (!form.full_name.trim()) { setError('Full name is required.'); return; }
+    if (!form.blood_group) { setError('Blood group is required.'); return; }
     setSubmitting(true);
     try {
+      let currentUser = user;
+      if (!currentUser) {
+        const { data, error: aErr } = await signInAnon();
+        if (aErr) throw aErr;
+        currentUser = data.user;
+      }
       let photoUrl = form.profile_photo_url || null;
       if (photo) photoUrl = await uploadPhoto();
       const payload = {
         full_name: form.full_name.trim(),
         ssc_batch: Number(form.ssc_batch),
         educational_group: form.educational_group,
-        blood_group: form.blood_group || null,
+        blood_group: form.blood_group,
         profile_photo_url: photoUrl,
         mobile_number: form.mobile_number || null,
         email: form.email || null,
@@ -90,7 +96,7 @@ export default function Register() {
         show_mobile_number: form.show_mobile_number,
         show_profile_photo: form.show_profile_photo,
         willing_to_donate_blood: form.willing_to_donate_blood,
-        account_owner_id: user.id,
+        account_owner_id: currentUser.id,
       };
       const { data, error: insErr } = await supabase.from('alumni_profiles').insert(payload).select().single();
       if (insErr) throw insErr;
@@ -103,18 +109,8 @@ export default function Register() {
     }
   };
 
-  if (!user) {
-    return (
-      <div className="max-w-md mx-auto px-4 py-16 text-center">
-        <h1 className="text-2xl font-bold text-blue-900 mb-4">Login Required</h1>
-        <p className="text-slate-600 mb-6">You must be logged in to register as alumni.</p>
-        <div className="flex gap-3 justify-center">
-          <Link to="/login" className="px-6 py-2 bg-blue-900 text-white rounded-md">Login</Link>
-          <Link to="/signup" className="px-6 py-2 border border-blue-900 text-blue-900 rounded-md">Sign Up</Link>
-        </div>
-      </div>
-    );
-  }
+  // remove login gate - allow anonymous registration
+  const _noGate = true;
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-16">
@@ -139,8 +135,8 @@ export default function Register() {
         </div>
         <div>
           <label className="block text-sm font-medium mb-1">Blood Group (optional)</label>
-          <select name="blood_group" value={form.blood_group} onChange={onChange} className="w-full border border-slate-300 rounded-md px-3 py-2">
-            <option value="">Not specified</option>
+          <select name="blood_group" value={form.blood_group} onChange={onChange} required className="w-full border border-slate-300 rounded-md px-3 py-2">
+            <option value="">Select blood group</option>
             {bloodGroups.map(b => <option key={b} value={b}>{b}</option>)}
           </select>
         </div>
