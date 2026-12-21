@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0b1f3a;
+  --royal: #1e3a8a;
+  --sky: #dbeafe;
+  --gold: #d4af37;
+}
+
+body { font-family: 'Inter', system-ui, sans-serif; }
+.bn { font-family: 'Noto Sans Bengali', 'Hind Siliguri', system-ui, sans-serif; }
