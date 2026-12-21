@@ -59,7 +59,7 @@ export default function Register() {
   const uploadPhoto = async () => {
     if (!photo) return null;
     const ext = photo.name.split('.').pop();
-    const path = `profiles/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+    const path = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
     const { error: upErr } = await supabase.storage.from('profile-photos').upload(path, photo, { upsert: false });
     if (upErr) throw upErr;
     const { data } = supabase.storage.from('profile-photos').getPublicUrl(path);
