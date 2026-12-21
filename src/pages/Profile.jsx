@@ -70,9 +70,9 @@ export default function Profile() {
           <div className="space-y-3 text-slate-700">
             {p.profession && <div><strong>Profession:</strong> {p.profession}</div>}
             {p.email && <div><strong>Email:</strong> <a href={`mailto:${p.email}`} className="text-blue-700 hover:underline">{p.email}</a></div>}
-            {p.show_blood_group && p.blood_group && <div><strong>Blood Group:</strong> {p.blood_group}</div>}
+            {p.blood_group && <div><strong>Blood Group:</strong> {p.blood_group}</div>}
             {p.willing_to_donate_blood && <div><strong>Blood Donor:</strong> Willing</div>}
-            {p.show_mobile_number && phone && (
+            {phone && (
               <div><strong>Contact:</strong> <a href={`tel:${phone}`} className="text-blue-700 hover:underline">{phone}</a>
                 {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="ml-3 text-green-600 hover:underline">WhatsApp</a>}
               </div>
