@@ -12,8 +12,8 @@ export default function Creator() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-16">
       <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-8 md:p-12 text-center">
-        <div className="w-28 h-28 mx-auto rounded-full bg-blue-100 flex items-center justify-center text-blue-800 text-4xl font-bold mb-4">
-          AHR
+        <div className="w-28 h-28 mx-auto rounded-full overflow-hidden mb-4 border-4 border-blue-100">
+          <img src="https://github.com/user-attachments/assets/33cc8b3b-a5c0-4756-bce6-0fbb1b9a35ce" alt="Abid Hasan Rafi" className="w-full h-full object-cover" />
         </div>
         <h1 className="text-3xl font-bold text-blue-900">Abid Hasan Rafi</h1>
         <p className="text-slate-600 mt-2">BBA Student, Canadian University of Bangladesh (CUB)</p>
