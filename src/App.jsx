@@ -12,7 +12,7 @@ import Memories from './pages/Memories';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import Profile from './pages/Profile';
-import Admin from './pages/Admin';
+import Creator from './pages/Creator';
 
 export default function App() {
   return (
@@ -32,6 +32,7 @@ export default function App() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/alumni/:slug" element={<Profile />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/this-site-made-by" element={<Creator />} />
         </Route>
       </Routes>
     </BrowserRouter>
