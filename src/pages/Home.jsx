@@ -110,6 +110,54 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* Educational Information */}
+      <section className="bg-slate-50 py-16">
+        <div className="max-w-5xl mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center text-blue-900 mb-8">Education: Our Foundation, Our Future</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+              <h3 className="font-semibold text-blue-900 mb-2">The Power of Education</h3>
+              <p className="text-slate-600 leading-relaxed">Education is the most powerful tool for building a better future. It shapes minds, builds character, and empowers individuals to contribute meaningfully to society. A strong educational foundation opens doors to opportunities and helps communities grow.</p>
+              <p className="text-slate-600 leading-relaxed mt-3 bn">শিক্ষাই জাতির মেরুদণ্ড। জ্ঞান অর্জন মানুষকে আলোকিত করে এবং সমাজকে এগিয়ে নিয়ে যায়।</p>
+            </div>
+            <div className="bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+              <h3 className="font-semibold text-blue-900 mb-2">Fields of Study</h3>
+              <p className="text-slate-600 leading-relaxed">Whether Science, Humanities, Business Studies, or Vocational training, every field of education has its own value. Each discipline contributes to personal growth and societal development. What matters most is the pursuit of knowledge and the willingness to learn.</p>
+              <p className="text-slate-600 leading-relaxed mt-3 bn">বিজ্ঞান, মানবিক, বাণিজ্য বা ভোকেশনাল — প্রতিটি শাখাই গুরুত্বপূর্ণ। জ্ঞানের পথে এগিয়ে যাওয়াই আসল লক্ষ্য।</p>
+            </div>
+            <div className="bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+              <h3 className="font-semibold text-blue-900 mb-2">Alumni & Friendship</h3>
+              <p className="text-slate-600 leading-relaxed">School friendships and alumni connections last a lifetime. Reconnecting with former classmates brings back cherished memories and creates new opportunities. Our alumni community is a family that grows stronger together.</p>
+              <p className="text-slate-600 leading-relaxed mt-3 bn">বন্ধুত্ব ও স্মৃতির বন্ধন কখনো পুরোনো হয় না। আমাদের বিদ্যালয়, আমাদের শেকড়, আমাদের গর্ব।</p>
+            </div>
+            <div className="bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+              <h3 className="font-semibold text-blue-900 mb-2">Inspiring the Next Generation</h3>
+              <p className="text-slate-600 leading-relaxed">Former students can inspire current students by sharing their experiences and achievements. Staying connected with the school helps preserve its legacy and motivates young learners to dream big and work hard.</p>
+              <p className="text-slate-600 leading-relaxed mt-3 bn">একসঙ্গে এগিয়ে চলার নামই আমাদের Alumni Community। আসুন, আমরা সবাই মিলে আমাদের বিদ্যালয়কে আরও সমৃদ্ধ করি।</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Verified Quotes */}
+      <section className="max-w-5xl mx-auto px-4 py-16">
+        <h2 className="text-3xl font-bold text-center text-blue-900 mb-8">Words of Wisdom</h2>
+        <div className="space-y-6">
+          {[
+            { q: 'Education is the most powerful weapon which you can use to change the world.', a: 'Nelson Mandela' },
+            { q: 'The beautiful thing about learning is that no one can take it away from you.', a: 'B.B. King' },
+            { q: 'An investment in knowledge pays the best interest.', a: 'Benjamin Franklin' },
+            { q: 'Live as if you were to die tomorrow. Learn as if you were to live forever.', a: 'Mahatma Gandhi' },
+          ].map((item, i) => (
+            <motion.blockquote key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+              className="border-l-4 border-blue-800 pl-6 py-2">
+              <p className="text-slate-700 italic text-lg">“{item.q}”</p>
+              <footer className="text-sm text-slate-500 mt-2">— {item.a}</footer>
+            </motion.blockquote>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

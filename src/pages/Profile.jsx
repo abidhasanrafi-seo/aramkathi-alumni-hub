@@ -11,6 +11,8 @@ export default function Profile() {
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState({});
+  const [photo, setPhoto] = useState(null);
+  const [preview, setPreview] = useState('');
 
   useEffect(() => { load(); }, [id]);
 
@@ -19,12 +21,27 @@ export default function Profile() {
     const { data } = await supabase.from('alumni_profiles').select('*').eq('id', id).single();
     setP(data);
     setForm(data || {});
+    setPreview(data?.profile_photo_url || '');
     setLoading(false);
   };
 
   const isOwner = user && p && p.account_owner_id === user.id;
 
+  const uploadPhoto = async () => {
+    if (!photo || !user) return p?.profile_photo_url || null;
+    const ext = photo.name.split('.').pop();
+    const path = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+    const { error: upErr } = await supabase.storage.from('profile-photos').upload(path, photo, { upsert: false });
+    if (upErr) throw upErr;
+    const { data } = supabase.storage.from('profile-photos').getPublicUrl(path);
+    return data.publicUrl;
+  };
+
   const save = async () => {
+    let photoUrl = form.profile_photo_url || p?.profile_photo_url || null;
+    if (photo) {
+      try { photoUrl = await uploadPhoto(); } catch (e) { alert(e.message); return; }
+    }
     const { error } = await supabase.from('alumni_profiles').update({
       full_name: form.full_name,
       ssc_batch: Number(form.ssc_batch),
@@ -35,6 +52,7 @@ export default function Profile() {
       profession: form.profession || null,
       current_address: form.current_address || null,
       permanent_address: form.permanent_address || null,
+      profile_photo_url: photoUrl,
       show_blood_group: form.show_blood_group,
       show_mobile_number: form.show_mobile_number,
       show_profile_photo: form.show_profile_photo,
@@ -88,6 +106,14 @@ export default function Profile() {
         ) : (
           <div className="space-y-4">
             <input value={form.full_name || ''} onChange={e=>setForm({...form, full_name: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2" placeholder="Full Name" />
+            <div>
+              <label className="block text-sm font-medium mb-1">Profile Photo (optional, max 10 MB)</label>
+              <label className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg cursor-pointer hover:bg-blue-700 transition font-medium text-sm">
+                Choose Photo
+                <input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{const f=e.target.files?.[0];if(f){if(f.size>10*1024*1024){alert('Image must be under 10 MB.');return;}setPhoto(f);setPreview(URL.createObjectURL(f));}}} className="hidden" />
+              </label>
+              {preview && <img src={preview} alt="preview" className="mt-2 w-16 h-16 rounded-full object-cover" />}
+            </div>
             <input value={form.ssc_batch || ''} onChange={e=>setForm({...form, ssc_batch: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2" placeholder="Batch Year" />
             <select value={form.educational_group || ''} onChange={e=>setForm({...form, educational_group: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2">
               {['Science','Humanities','Business Studies','Vocational / Technical (ভোকেশনাল)','Other / Not Specified'].map(g=><option key={g} value={g}>{g}</option>)}
