@@ -7,5 +7,9 @@
   --gold: #d4af37;
 }
 
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+img { max-width: 100%; height: auto; }
+
 body { font-family: 'Inter', system-ui, sans-serif; }
 .bn { font-family: 'Noto Sans Bengali', 'Hind Siliguri', system-ui, sans-serif; }
