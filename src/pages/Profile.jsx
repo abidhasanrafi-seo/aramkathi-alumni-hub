@@ -13,6 +13,7 @@ export default function Profile() {
   const [form, setForm] = useState({});
   const [photo, setPhoto] = useState(null);
   const [preview, setPreview] = useState('');
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => { load(); }, [id]);
 
@@ -22,6 +23,7 @@ export default function Profile() {
     setP(data);
     setForm(data || {});
     setPreview(data?.profile_photo_url || '');
+    setImgError(false);
     setLoading(false);
   };
 
@@ -78,7 +80,7 @@ export default function Profile() {
     <div className="max-w-3xl mx-auto px-4 py-16">
       <div className="bg-white border border-slate-200 rounded-xl p-8 shadow-sm">
         <div className="flex items-center gap-6 mb-6">
-          {p.profile_photo_url && p.show_profile_photo ? <img src={p.profile_photo_url} alt={p.full_name} className="w-24 h-24 rounded-full object-cover" /> : <div className="w-24 h-24 rounded-full bg-blue-100 flex items-center justify-center text-blue-800 text-3xl font-bold">{p.full_name.charAt(0)}</div>}
+          {p.profile_photo_url && p.show_profile_photo && !imgError ? <img src={p.profile_photo_url} alt={p.full_name} className="w-24 h-24 rounded-full object-cover" onError={() => setImgError(true)} /> : <div className="w-24 h-24 rounded-full bg-blue-100 flex items-center justify-center text-blue-800 text-3xl font-bold">{p.full_name.charAt(0)}</div>}
           <div>
             <h1 className="text-3xl font-bold text-blue-900">{p.full_name}</h1>
             <div className="text-slate-600">Batch {p.ssc_batch} · {p.educational_group}</div>
