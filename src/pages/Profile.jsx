@@ -56,7 +56,7 @@ export default function Profile() {
   const save = async () => {
     let photoUrl = form.profile_photo_url || p?.profile_photo_url || null;
     if (photo) {
-      try { photoUrl = await uploadPhoto(); } catch (e) { alert(e.message); return; }
+      try { photoUrl = await uploadPhoto(user?.id); } catch (e) { alert(e.message); return; }
     }
     const { error } = await supabase.from('alumni_profiles').update({
       full_name: form.full_name,

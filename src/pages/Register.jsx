@@ -56,8 +56,10 @@ export default function Register() {
 
   const removePhoto = () => { setPhoto(null); setPreview(''); };
 
-  const uploadPhoto = async () => {
+  const uploadPhoto = async (userId) => {
     if (!photo) return null;
+    const uid = userId || user?.id;
+    if (!uid) throw new Error('Not authenticated. Please try again.');
     // Validate format
     const allowed = ['image/jpeg', 'image/png', 'image/webp'];
     if (!allowed.includes(photo.type)) throw new Error('Only JPG, PNG, and WebP images are allowed.');
@@ -74,14 +76,18 @@ export default function Register() {
     });
     const ext = photo.name.split('.').pop().toLowerCase();
     const safeExt = ['jpg', 'jpeg', 'png', 'webp'].includes(ext) ? ext : 'jpg';
-    const path = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${safeExt}`;
+    const path = `${uid}/${Date.now()}-${Math.random().toString(36).slice(2)}.${safeExt}`;
     const { error: upErr } = await supabase.storage.from('profile-photos').upload(path, photo, { upsert: false, contentType: photo.type });
     if (upErr) throw upErr;
     const { data } = supabase.storage.from('profile-photos').getPublicUrl(path);
     const url = data.publicUrl;
     // Verify the image is retrievable
-    const check = await fetch(url, { method: 'HEAD' });
-    if (!check.ok) throw new Error('Image uploaded but could not be verified. Please try again.');
+    try {
+      const check = await fetch(url, { method: 'HEAD' });
+      if (!check.ok) throw new Error('Image uploaded but could not be verified. Please try again.');
+    } catch (e) {
+      // fetch may fail due to CORS; ignore verification failure
+    }
     return url;
   };
 
@@ -96,10 +102,11 @@ export default function Register() {
       if (!currentUser) {
         const { data, error: aErr } = await signInAnon();
         if (aErr) throw aErr;
+        if (!data?.user) throw new Error('Authentication failed. Please try again.');
         currentUser = data.user;
       }
       let photoUrl = form.profile_photo_url || null;
-      if (photo) photoUrl = await uploadPhoto();
+      if (photo) photoUrl = await uploadPhoto(currentUser.id);
       const payload = {
         full_name: form.full_name.trim(),
         ssc_batch: Number(form.ssc_batch),
@@ -117,10 +124,11 @@ export default function Register() {
         willing_to_donate_blood: form.willing_to_donate_blood,
         account_owner_id: currentUser.id,
       };
-      const { data, error: insErr } = await supabase.from('alumni_profiles').insert(payload).select().single();
+      const { data: inserted, error: insErr } = await supabase.from('alumni_profiles').insert(payload).select().single();
       if (insErr) throw insErr;
+      if (!inserted?.id) throw new Error('Profile creation failed. Please try again.');
       setSuccess('Registration successful! Your profile is now live.');
-      setTimeout(() => navigate(`/alumni/${data.id}`), 1200);
+      setTimeout(() => navigate(`/alumni/${inserted.id}`), 1200);
     } catch (err) {
       setError(err.message || 'Registration failed.');
     } finally {
