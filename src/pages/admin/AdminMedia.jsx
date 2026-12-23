@@ -18,6 +18,11 @@ export default function AdminMedia() {
     await load();
     setUploading(false);
   };
+  const publishToMemories = async (name) => {
+    const { data } = supabase.storage.from('media').getPublicUrl(name);
+    await supabase.from('gallery_images').insert({ url: data.publicUrl, title: name, published: true });
+    alert('Published to Memories.');
+  };
   const remove = async (name) => {
     if (!confirm('Delete this image?')) return;
     await supabase.storage.from('media').remove([name]);
@@ -37,7 +42,10 @@ export default function AdminMedia() {
             <div key={f.name} className="bg-white rounded-xl p-2 shadow-sm">
               <img src={data.publicUrl} alt={f.name} className="w-full h-32 object-cover rounded" />
               <div className="text-xs text-slate-500 truncate mt-1">{f.name}</div>
-              <button onClick={() => remove(f.name)} className="text-red-600 text-xs hover:underline mt-1">Delete</button>
+              <div className="flex gap-2 mt-1">
+                <button onClick={() => publishToMemories(f.name)} className="text-blue-700 text-xs hover:underline">Publish to Memories</button>
+                <button onClick={() => remove(f.name)} className="text-red-600 text-xs hover:underline">Delete</button>
+              </div>
             </div>
           );
         })}
