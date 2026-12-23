@@ -1,5 +1,5 @@
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Users, Image, FileText, Settings, LogOut } from 'lucide-react';
+import { LayoutDashboard, Users, Image, FileText, Settings, LogOut, Camera } from 'lucide-react';
 import { useState } from 'react';
 
 const ADMIN_PASS = import.meta.env.VITE_ADMIN_PASSWORD || 'aramkathi-admin';
@@ -8,6 +8,7 @@ const nav = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/admin/alumni', label: 'Alumni', icon: Users },
   { to: '/admin/media', label: 'Media', icon: Image },
+  { to: '/admin/memories', label: 'Memories', icon: Camera },
   { to: '/admin/blog', label: 'Blog', icon: FileText },
   { to: '/admin/settings', label: 'Settings', icon: Settings },
 ];

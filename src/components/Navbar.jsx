@@ -11,6 +11,7 @@ const links = [
   { to: '/batches', label: 'Batches' },
   { to: '/blood-donors', label: 'Blood Donors' },
   { to: '/memories', label: 'Memories' },
+  { to: '/blog', label: 'Blog' },
   { to: '/contact', label: 'Contact' },
   { to: '/this-site-made-by', label: 'This Site Made By' },
 ];

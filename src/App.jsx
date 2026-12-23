@@ -16,10 +16,13 @@ import Profile from './pages/Profile';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminAlumni from './pages/admin/AdminAlumni';
 import AdminMedia from './pages/admin/AdminMedia';
+import AdminMemories from './pages/admin/AdminMemories';
 import AdminBlog from './pages/admin/AdminBlog';
 import AdminSettings from './pages/admin/AdminSettings';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
+import Blog from './pages/Blog';
+import BlogDetail from './pages/BlogDetail';
 import Creator from './pages/Creator';
 
 export default function App() {
@@ -30,6 +33,7 @@ export default function App() {
           <Route index element={<AdminDashboard />} />
           <Route path="alumni" element={<AdminAlumni />} />
           <Route path="media" element={<AdminMedia />} />
+          <Route path="memories" element={<AdminMemories />} />
           <Route path="blog" element={<AdminBlog />} />
           <Route path="settings" element={<AdminSettings />} />
         </Route>
@@ -47,6 +51,8 @@ export default function App() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/alumni/:slug" element={<Profile />} />
           <Route path="/this-site-made-by" element={<Creator />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogDetail />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
         </Route>
