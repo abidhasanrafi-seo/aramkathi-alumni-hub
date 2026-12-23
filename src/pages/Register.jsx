@@ -58,12 +58,31 @@ export default function Register() {
 
   const uploadPhoto = async () => {
     if (!photo) return null;
-    const ext = photo.name.split('.').pop();
-    const path = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-    const { error: upErr } = await supabase.storage.from('profile-photos').upload(path, photo, { upsert: false });
+    // Validate format
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!allowed.includes(photo.type)) throw new Error('Only JPG, PNG, and WebP images are allowed.');
+    if (photo.size > 10 * 1024 * 1024) throw new Error('Image must be under 10 MB.');
+    // Validate actual image content by loading it
+    await new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        if (img.width < 1 || img.height < 1) reject(new Error('Invalid image file.'));
+        else resolve();
+      };
+      img.onerror = () => reject(new Error('The selected file is not a valid image.'));
+      img.src = URL.createObjectURL(photo);
+    });
+    const ext = photo.name.split('.').pop().toLowerCase();
+    const safeExt = ['jpg', 'jpeg', 'png', 'webp'].includes(ext) ? ext : 'jpg';
+    const path = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${safeExt}`;
+    const { error: upErr } = await supabase.storage.from('profile-photos').upload(path, photo, { upsert: false, contentType: photo.type });
     if (upErr) throw upErr;
     const { data } = supabase.storage.from('profile-photos').getPublicUrl(path);
-    return data.publicUrl;
+    const url = data.publicUrl;
+    // Verify the image is retrievable
+    const check = await fetch(url, { method: 'HEAD' });
+    if (!check.ok) throw new Error('Image uploaded but could not be verified. Please try again.');
+    return url;
   };
 
   const onSubmit = async (e) => {
