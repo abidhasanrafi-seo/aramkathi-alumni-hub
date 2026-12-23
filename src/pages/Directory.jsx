@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { displayUrl } from '../lib/image';
 
 export default function Directory() {
   const [rows, setRows] = useState([]);
@@ -67,7 +68,7 @@ export default function Directory() {
               <div key={r.id} className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition">
                 <div className="flex items-center gap-4 mb-3">
                   {r.profile_photo_url && r.show_profile_photo && !failed.has(r.id) ? (
-                    <img src={r.profile_photo_url} alt={r.full_name} className="w-14 h-14 rounded-full object-cover" onError={() => setFailed(prev => new Set(prev).add(r.id))} />
+                    <img src={displayUrl(r.profile_photo_url)} alt={r.full_name} className="w-14 h-14 rounded-full object-cover" onError={() => setFailed(prev => new Set(prev).add(r.id))} />
                   ) : (
                     <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-800 font-bold">{r.full_name.charAt(0)}</div>
                   )}

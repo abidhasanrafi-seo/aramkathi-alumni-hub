@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { displayUrl } from '../lib/image';
 
 export default function BatchDetail() {
   const { year } = useParams();
@@ -37,7 +38,7 @@ export default function BatchDetail() {
           {filtered.map(r => (
             <div key={r.id} className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
               <div className="flex items-center gap-3 mb-2">
-                {r.profile_photo_url && r.show_profile_photo && !failed.has(r.id) ? <img src={r.profile_photo_url} alt={r.full_name} className="w-12 h-12 rounded-full object-cover" onError={() => setFailed(prev => new Set(prev).add(r.id))} /> : <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-800 font-bold">{r.full_name.charAt(0)}</div>}
+                {r.profile_photo_url && r.show_profile_photo && !failed.has(r.id) ? <img src={displayUrl(r.profile_photo_url)} alt={r.full_name} className="w-12 h-12 rounded-full object-cover" onError={() => setFailed(prev => new Set(prev).add(r.id))} /> : <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-800 font-bold">{r.full_name.charAt(0)}</div>}
                 <div>
                   <Link to={`/alumni/${r.id}`} className="font-semibold text-blue-900 hover:underline">{r.full_name}</Link>
                   <div className="text-sm text-slate-500">{r.educational_group}</div>
