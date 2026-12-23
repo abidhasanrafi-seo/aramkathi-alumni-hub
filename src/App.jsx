@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
+import AdminLayout from './components/AdminLayout';
 import Home from './pages/Home';
 import About from './pages/About';
 import History from './pages/History';
@@ -12,7 +13,6 @@ import Memories from './pages/Memories';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import Profile from './pages/Profile';
-import AdminLayout from './components/AdminLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminAlumni from './pages/admin/AdminAlumni';
 import AdminMedia from './pages/admin/AdminMedia';
@@ -26,6 +26,13 @@ export default function App() {
   return (
     <BrowserRouter basename="/aramkathi-alumni-hub">
       <Routes>
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          <Route path="alumni" element={<AdminAlumni />} />
+          <Route path="media" element={<AdminMedia />} />
+          <Route path="blog" element={<AdminBlog />} />
+          <Route path="settings" element={<AdminSettings />} />
+        </Route>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -39,16 +46,9 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/alumni/:slug" element={<Profile />} />
-          <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminDashboard />} />
-          <Route path="alumni" element={<AdminAlumni />} />
-          <Route path="media" element={<AdminMedia />} />
-          <Route path="blog" element={<AdminBlog />} />
-          <Route path="settings" element={<AdminSettings />} />
-        </Route>
+          <Route path="/this-site-made-by" element={<Creator />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
-          <Route path="/this-site-made-by" element={<Creator />} />
         </Route>
       </Routes>
     </BrowserRouter>
